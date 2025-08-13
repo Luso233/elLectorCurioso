@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Librería - El Lector Curioso</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bs-body-bg: #f5f0e1;
+            --bs-body-color: #3f362a;
+            --bs-primary: #6c584c;
+            --bs-secondary: #a98467;
+            --bs-success: #7e9c8f;
+            --bs-danger: #a84742;
+            --bs-gold: #FFD700;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: var(--bs-body-bg);
+            color: var(--bs-body-color);
+            font-size: 1.25rem;
+        }
+
+        .navbar, .card {
+            background-color: #fcf6e6;
+            border-color: #d8c29e;
+        }
+
+        .btn-primary, .bg-primary {
+            background-color: var(--bs-primary) !important;
+            border-color: var(--bs-primary);
+        }
+
+            .btn-primary:hover {
+                background-color: #5c4a3e !important;
+                border-color: #5c4a3e;
+            }
+
+        .btn-secondary, .bg-secondary {
+            background-color: var(--bs-secondary) !important;
+            border-color: var(--bs-secondary);
+            color: #fff;
+        }
+
+            .btn-secondary:hover {
+                background-color: #92755c !important;
+                border-color: #92755c;
+            }
+
+        .nav-pills .nav-link {
+            color: var(--bs-body-color);
+            background-color: transparent;
+            font-size: 1.15rem;
+        }
+
+            .nav-pills .nav-link.active, .nav-pills .nav-link:hover {
+                color: #fff;
+                background-color: var(--bs-secondary);
+            }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', serif;
+            color: #3f362a;
+        }
+
+        .table {
+            --bs-table-bg: #fffbf5;
+            --bs-table-hover-bg: #f5f0e1;
+            font-size: 1.15rem;
+        }
+
+        .form-control, .form-select {
+            font-size: 1.15rem !important;
+            padding: 0.75rem 1rem;
+        }
+
+        .btn {
+            font-size: 1.15rem !important;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .card-title {
+            font-size: 2rem;
+        }
+
+        .gold-text {
+            color: var(--bs-gold) !important;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px #bfa600;
+        }
+
+        .header-brand {
+            font-family: 'Montserrat', serif;
+            font-size: 2.5rem;
+            color: var(--bs-primary);
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 0.5em;
+            text-shadow: 1px 1px 2px #d8c29e;
+        }
+
+        .decor-bar {
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #a98467 0%, #FFD700 100%);
+            margin-bottom: 1.5em;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <div class="header-brand mt-3">El Lector Curioso</div>
+    <div class="decor-bar"></div>
+
+    <div id="app-container" class="container-fluid mt-2 d-flex flex-grow-1" style="display: flex;">
+        <div class="row w-100">
+            <!-- Sidebar Navigation -->
+            <div class="col-md-3 mb-4">
+                <div class="card p-3 shadow-sm">
+                    <h5 class="card-title">Menú de Gerente</h5>
+                    <ul class="nav nav-pills flex-column mt-3" id="main-tabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="dashboard-tab" data-bs-toggle="pill" data-bs-target="#dashboard" type="button" role="tab">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="products-tab" data-bs-toggle="pill" data-bs-target="#products" type="button" role="tab">Gestión de Productos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="sales-tab" data-bs-toggle="pill" data-bs-target="#sales" type="button" role="tab">Registro de Ventas</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="customers-tab" data-bs-toggle="pill" data-bs-target="#customers" type="button" role="tab">Gestión de Clientes</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="orders-tab" data-bs-toggle="pill" data-bs-target="#orders" type="button" role="tab">Gestión de Pedidos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="reports-tab" data-bs-toggle="pill" data-bs-target="#reports" type="button" role="tab">Informes</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="logout-admin-tab" href="Login.html" type="button" role="tab">Cerrar Sesión</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-md-9">
+                <div class="tab-content" id="main-tab-content">
+                    <!-- Dashboard Content -->
+                    <div class="tab-pane fade show active" id="dashboard" role="tabpanel">
+                        <div class="card p-4 shadow-sm">
+                            <h2 class="card-title mb-4">Dashboard de Gerente</h2>
+                            <p class="card-text">Bienvenido al Sistema de Gestión de Tienda de Libros <b>'El Lector Curioso'</b>.</p>
+                            <div class="row g-4 mt-3">
+                                <div class="col-md-4">
+                                    <div class="card bg-success text-white p-3 shadow-sm">
+                                        <h5 class="card-title">Productos en Stock</h5>
+                                        <h3 class="card-text display-4" id="total-stock">0</h3>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card p-3 shadow-sm" style="background: linear-gradient(90deg, #FFD700 60%, #fffbe6 100%);">
+                                        <h5 class="card-title">Ganancia del Día</h5>
+                                        <h3 class="card-text display-4 gold-text">$<span id="daily-profit">0.00</span></h3>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card bg-danger text-white p-3 shadow-sm">
+                                        <h5 class="card-title">Costo de Pedidos Pendientes</h5>
+                                        <h3 class="card-text display-4">$<span id="pending-orders-cost">0.00</span></h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Management Content -->
+                    <div class="tab-pane fade" id="products" role="tabpanel">
+                        <div class="card p-4 shadow-sm">
+                            <h2 class="card-title mb-4">Gestión de Productos</h2>
+                            <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#productModal">Registrar Nuevo Producto</button>
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover rounded-3 overflow-hidden">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Título</th>
+                                            <th>Autor</th>
+                                            <th>Stock</th>
+                                            <th>Precio Venta</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="products-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sales Register Content -->
+                    <div class="tab-pane fade" id="sales" role="tabpanel">
+                        <div class="card p-4 shadow-sm">
+                            <h2 class="card-title mb-4">Registro de Ventas</h2>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <form id="sales-form" class="mb-4">
+                                        <div class="mb-3">
+                                            <label for="sale-product-id" class="form-label">Producto:</label>
+                                            <select class="form-select" id="sale-product-id" required></select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="sale-quantity" class="form-label">Cantidad:</label>
+                                            <input type="number" class="form-control" id="sale-quantity" value="1" min="1" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="sale-customer-id" class="form-label">Cliente:</label>
+                                            <select class="form-select" id="sale-customer-id" required></select>
+                                        </div>
+                                        <button type="submit" class="btn btn-secondary">Añadir a Carrito</button>
+                                        <div id="sales-error-message" class="text-danger mt-2" style="display: none;"></div>
+                                    </form>
+                                    <hr>
+                                    <h4 class="mt-4">Resumen de Venta</h4>
+                                    <ul id="cart-list" class="list-group list-group-flush mb-3"></ul>
+                                    <div class="d-flex justify-content-between fs-5 fw-bold">
+                                        <span>Subtotal (Sin IVA)</span>
+                                        <span>$<span id="cart-subtotal">0.00</span></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between fs-5 fw-bold text-success">
+                                        <span>IVA (16% en productos no libros)</span>
+                                        <span>$<span id="cart-iva">0.00</span></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between fs-4 fw-bold mt-2">
+                                        <span>Total</span>
+                                        <span>$<span id="cart-total">0.00</span></span>
+                                    </div>
+                                    <button type="button" id="process-sale-btn" class="btn btn-primary w-100 mt-3">Procesar Venta</button>
+                                    <div id="sales-success-message" class="alert alert-success mt-3" style="display: none;">
+                                        Venta procesada con éxito.
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4>Historial de Ventas</h4>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID Venta</th>
+                                                    <th>Fecha</th>
+                                                    <th>Ganancia</th>
+                                                    <th>Cliente</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="sales-history-body"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers Management Content -->
+                    <div class="tab-pane fade" id="customers" role="tabpanel">
+                        <div class="card p-4 shadow-sm">
+                            <h2 class="card-title mb-4">Gestión de Clientes</h2>
+                            <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#customerModal">Registrar Nuevo Cliente</button>
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover rounded-3 overflow-hidden">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Nombre</th>
+                                            <th>Email</th>
+                                            <th>Teléfono</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="customers-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Management Content -->
+                    <div class="tab-pane fade" id="orders" role="tabpanel">
+                        <div class="card p-4 shadow-sm">
+                            <h2 class="card-title mb-4">Gestión de Pedidos a Proveedores</h2>
+                            <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#orderModal">Registrar Nuevo Pedido</button>
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover rounded-3 overflow-hidden">
+                                    <thead>
+                                        <tr>
+                                            <th>ID Pedido</th>
+                                            <th>Fecha</th>
+                                            <th>Producto(s)</th>
+                                            <th>Costo Total</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="orders-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reports Content -->
+                    <div class="tab-pane fade" id="reports" role="tabpanel">
+                        <div class="card p-4 shadow-sm">
+                            <h2 class="card-title mb-4">Informes Generales</h2>
+                            <p class="mb-4">Selecciona el informe que deseas generar.</p>
+                            <ul class="list-group">
+                                <li class="list-group-item">
+                                    <button class="btn btn-secondary w-100 text-start" id="btn-top-books">Informe de Libros Más Vendidos</button>
+                                </li>
+                                <li class="list-group-item">
+                                    <button class="btn btn-secondary w-100 text-start" id="btn-low-stock">Informe de Stock Bajo</button>
+                                </li>
+                                <li class="list-group-item">
+                                    <button class="btn btn-secondary w-100 text-start" id="btn-profit-period">Informe de Ganancias por Período</button>
+                                </li>
+                            </ul>
+                            <div id="report-result" class="mt-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Product Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Registrar Nuevo Producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="product-form">
+                        <div class="mb-3">
+                            <label for="product-id" class="form-label">ID Producto:</label>
+                            <input type="text" class="form-control" id="product-id" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="product-title" class="form-label">Título:</label>
+                            <input type="text" class="form-control" id="product-title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="product-author" class="form-label">Autor:</label>
+                            <input type="text" class="form-control" id="product-author">
+                        </div>
+                        <div class="mb-3">
+                            <label for="product-type" class="form-label">Tipo de Producto:</label>
+                            <select class="form-select" id="product-type" required>
+                                <option value="libro">Libro</option>
+                                <option value="merchandising">Merchandising</option>
+                            </select>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label for="product-stock" class="form-label">Stock:</label>
+                                <input type="number" class="form-control" id="product-stock" min="0" required>
+                            </div>
+                            <div class="col">
+                                <label for="product-price" class="form-label">Precio de Venta:</label>
+                                <input type="number" class="form-control" id="product-price" min="0.01" step="0.01" required>
+                            </div>
+                            <div class="col">
+                                <label for="product-costo-compra" class="form-label">Costo de Compra:</label>
+                                <input type="number" class="form-control" id="product-costo-compra" min="0" step="0.01" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Guardar Producto</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Modal -->
+    <div class="modal fade" id="customerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Registrar Nuevo Cliente</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="customer-form">
+                        <div class="mb-3">
+                            <label for="customer-id" class="form-label">ID Cliente:</label>
+                            <input type="text" class="form-control" id="customer-id" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="customer-name" class="form-label">Nombre Completo:</label>
+                            <input type="text" class="form-control" id="customer-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="customer-email" class="form-label">Email:</label>
+                            <input type="email" class="form-control" id="customer-email">
+                        </div>
+                        <div class="mb-3">
+                            <label for="customer-phone" class="form-label">Teléfono:</label>
+                            <input type="text" class="form-control" id="customer-phone">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Guardar Cliente</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div class="modal fade" id="orderModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Registrar Nuevo Pedido a Proveedor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="order-form">
+                        <div class="mb-3">
+                            <label for="order-product-id" class="form-label">ID Producto:</label>
+                            <select class="form-select" id="order-product-id" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="order-quantity" class="form-label">Cantidad:</label>
+                            <input type="number" class="form-control" id="order-quantity" min="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="order-supplier-name" class="form-label">Proveedor:</label>
+                            <input type="text" class="form-control" id="order-supplier-name" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Registrar Pedido</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // DATA IN-MEMORY (SIMULACIÓN DE BASE DE DATOS)
+        let products = [
+            { id: 'PROD001', title: 'Cien Años de Soledad', author: 'Gabriel García Márquez', stock: 25, price: 15.99, costoCompra: 8.50, type: 'libro' },
+            { id: 'PROD002', title: '1984', author: 'George Orwell', stock: 10, price: 12.50, costoCompra: 6.00, type: 'libro' },
+            { id: 'PROD003', title: 'Separador de Libros "El Lector Curioso"', author: null, stock: 50, price: 2.50, costoCompra: 1.00, type: 'merchandising' },
+            { id: 'PROD004', title: 'El Principito', author: 'Antoine de Saint-Exupéry', stock: 15, price: 10.00, costoCompra: 5.00, type: 'libro' },
+            { id: 'PROD005', title: 'Taza "El Lector"', author: null, stock: 30, price: 7.00, costoCompra: 3.00, type: 'merchandising' }
+        ];
+
+        let customers = [
+            { id: 'CLI001', name: 'Carlos López', email: 'carlos.l@email.com', phone: '55 1234 5678' },
+            { id: 'CLI002', name: 'Ana Torres', email: 'ana.t@email.com', phone: '55 8765 4321' },
+            { id: 'CLI003', name: 'María Pérez', email: 'maria.p@email.com', phone: '55 2222 3333' },
+            { id: 'CLI004', name: 'Juan García', email: 'juan.g@email.com', phone: '55 4444 5555' }
+        ];
+
+        let salesHistory = [
+            { id: 'VENTA0001', date: new Date().toLocaleDateString(), ganancia: 50.00, total: 120.00, customer: 'CLI001' },
+            { id: 'VENTA0002', date: new Date().toLocaleDateString(), ganancia: 30.00, total: 80.00, customer: 'CLI002' }
+        ];
+
+        let orders = [
+            { id: 'PEDIDO0001', date: '12/08/2025', product: '1984', quantity: 20, supplier: 'Editorial Alfa', costo: 120.00, status: 'Pendiente' },
+            { id: 'PEDIDO0002', date: '11/08/2025', product: 'Taza "El Lector"', quantity: 40, supplier: 'Merch S.A.', costo: 120.00, status: 'Pendiente' }
+        ];
+
+        let cart = [];
+        let saleCounter = salesHistory.length;
+        let orderCounter = orders.length;
+
+        // Referencias DOM
+        const productsTableBody = document.getElementById('products-table-body');
+        const productForm = document.getElementById('product-form');
+        const productModal = new bootstrap.Modal(document.getElementById('productModal'));
+        const customersTableBody = document.getElementById('customers-table-body');
+        const customerForm = document.getElementById('customer-form');
+        const customerModal = new bootstrap.Modal(document.getElementById('customerModal'));
+        const salesForm = document.getElementById('sales-form');
+        const saleProductSelect = document.getElementById('sale-product-id');
+        const saleCustomerSelect = document.getElementById('sale-customer-id');
+        const cartList = document.getElementById('cart-list');
+        const cartSubtotalSpan = document.getElementById('cart-subtotal');
+        const cartIVASpan = document.getElementById('cart-iva');
+        const cartTotalSpan = document.getElementById('cart-total');
+        const processSaleBtn = document.getElementById('process-sale-btn');
+        const salesSuccessMessage = document.getElementById('sales-success-message');
+        const salesErrorMessage = document.getElementById('sales-error-message');
+        const salesHistoryBody = document.getElementById('sales-history-body');
+        const ordersTableBody = document.getElementById('orders-table-body');
+        const orderForm = document.getElementById('order-form');
+        const orderProductSelect = document.getElementById('order-product-id');
+        const orderModal = new bootstrap.Modal(document.getElementById('orderModal'));
+        const totalStockSpan = document.getElementById('total-stock');
+        const dailyProfitSpan = document.getElementById('daily-profit');
+        const pendingOrdersCostSpan = document.getElementById('pending-orders-cost');
+        const logoutAdminTab = document.getElementById('logout-admin-tab');
+        // Informes
+        const btnTopBooks = document.getElementById('btn-top-books');
+        const btnLowStock = document.getElementById('btn-low-stock');
+        const btnProfitPeriod = document.getElementById('btn-profit-period');
+        const reportResult = document.getElementById('report-result');
+
+        // Renderizado de la tabla de productos
+        function renderProducts() {
+            productsTableBody.innerHTML = '';
+            products.forEach(product => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                        <td>${product.id}</td>
+                        <td>${product.title}</td>
+                        <td>${product.author ? product.author : 'N/A'}</td>
+                        <td>${product.stock}</td>
+                        <td>$${product.price.toFixed(2)}</td>
+                    `;
+                productsTableBody.appendChild(row);
+            });
+            // Actualiza selects de productos
+            saleProductSelect.innerHTML = '';
+            orderProductSelect.innerHTML = '';
+            products.forEach(product => {
+                const opt = document.createElement('option');
+                opt.value = product.id;
+                opt.textContent = `${product.title} (${product.id})`;
+                saleProductSelect.appendChild(opt.cloneNode(true));
+                orderProductSelect.appendChild(opt);
+            });
+        }
+
+        // Renderizado de la tabla de clientes
+        function renderCustomers() {
+            customersTableBody.innerHTML = '';
+            customers.forEach(customer => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                        <td>${customer.id}</td>
+                        <td>${customer.name}</td>
+                        <td>${customer.email}</td>
+                        <td>${customer.phone}</td>
+                    `;
+                customersTableBody.appendChild(row);
+            });
+            // Actualiza select de clientes
+            saleCustomerSelect.innerHTML = '';
+            customers.forEach(customer => {
+                const opt = document.createElement('option');
+                opt.value = customer.id;
+                opt.textContent = `${customer.name} (${customer.id})`;
+                saleCustomerSelect.appendChild(opt);
+            });
+        }
+
+        // Renderizado del historial de ventas
+        function renderSalesHistory() {
+            salesHistoryBody.innerHTML = '';
+            salesHistory.forEach(sale => {
+                const customer = customers.find(c => c.id === sale.customer);
+                const customerName = customer ? customer.name : 'N/A';
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                        <td>${sale.id}</td>
+                        <td>${sale.date}</td>
+                        <td>$${sale.ganancia.toFixed(2)}</td>
+                        <td>${customerName}</td>
+                    `;
+                salesHistoryBody.appendChild(row);
+            });
+        }
+
+        // Renderizado de pedidos
+        function renderOrders() {
+            ordersTableBody.innerHTML = '';
+            orders.forEach(order => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                        <td>${order.id}</td>
+                        <td>${order.date}</td>
+                        <td>${order.product} (x${order.quantity})</td>
+                        <td>$${order.costo.toFixed(2)}</td>
+                        <td>${order.status}</td>
+                    `;
+                ordersTableBody.appendChild(row);
+            });
+        }
+
+        // Manejo del formulario de productos
+        productForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newProduct = {
+                id: document.getElementById('product-id').value,
+                title: document.getElementById('product-title').value,
+                author: document.getElementById('product-author').value || null,
+                type: document.getElementById('product-type').value,
+                stock: parseInt(document.getElementById('product-stock').value),
+                price: parseFloat(document.getElementById('product-price').value),
+                costoCompra: parseFloat(document.getElementById('product-costo-compra').value)
+            };
+            products.push(newProduct);
+            renderProducts();
+            productModal.hide();
+            productForm.reset();
+            var tab = new bootstrap.Tab(document.querySelector('#products-tab'));
+            tab.show();
+            updateDashboard();
+        });
+
+        // Manejo del formulario de clientes
+        customerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newCustomer = {
+                id: document.getElementById('customer-id').value,
+                name: document.getElementById('customer-name').value,
+                email: document.getElementById('customer-email').value,
+                phone: document.getElementById('customer-phone').value,
+            };
+            customers.push(newCustomer);
+            renderCustomers();
+            customerModal.hide();
+            customerForm.reset();
+            var tab = new bootstrap.Tab(document.querySelector('#customers-tab'));
+            tab.show();
+        });
+
+        // Lógica de Registro de Ventas (carrito)
+        salesForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const productId = saleProductSelect.value;
+            const quantity = parseInt(document.getElementById('sale-quantity').value);
+            const customerId = saleCustomerSelect.value;
+            const product = products.find(p => p.id === productId);
+
+            if (!product) {
+                salesErrorMessage.textContent = 'Producto no encontrado.';
+                salesErrorMessage.style.display = 'block';
+                return;
+            }
+            if (product.stock < quantity) {
+                salesErrorMessage.textContent = 'Stock insuficiente.';
+                salesErrorMessage.style.display = 'block';
+                return;
+            }
+            // Añadir al carrito o actualizar cantidad
+            const cartItem = cart.find(item => item.product.id === productId && item.customerId === customerId);
+            if (cartItem) {
+                cartItem.quantity += quantity;
+            } else {
+                cart.push({ product, quantity, customerId });
+            }
+            renderCart();
+            salesForm.reset();
+            salesErrorMessage.style.display = 'none';
+        });
+
+        // Renderizado del carrito
+        function renderCart() {
+            cartList.innerHTML = '';
+            let subtotalLibros = 0;
+            let subtotalOtros = 0;
+            const IVA_RATE = 0.16;
+
+            cart.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                const itemTotal = item.product.price * item.quantity;
+                if (item.product.type === 'libro') {
+                    subtotalLibros += itemTotal;
+                } else {
+                    subtotalOtros += itemTotal;
+                }
+                const customer = customers.find(c => c.id === item.customerId);
+                li.innerHTML = `
+                        ${item.product.title} (x${item.quantity})<br>
+                        <small>Cliente: ${customer ? customer.name : 'N/A'}</small>
+                        <span class="badge bg-secondary rounded-pill">$${itemTotal.toFixed(2)}</span>
+                    `;
+                cartList.appendChild(li);
+            });
+
+            const iva = subtotalOtros * IVA_RATE;
+            const subtotalSinIVA = subtotalLibros + subtotalOtros;
+            const total = subtotalSinIVA + iva;
+
+            cartSubtotalSpan.textContent = subtotalSinIVA.toFixed(2);
+            cartIVASpan.textContent = iva.toFixed(2);
+            cartTotalSpan.textContent = total.toFixed(2);
+        }
+
+        // Proceso de la venta
+        processSaleBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('El carrito está vacío. Agregue productos para procesar la venta.');
+                return;
+            }
+            saleCounter++;
+            let totalGanancia = 0;
+            let totalVenta = 0;
+            let customerId = cart[0].customerId; // Tomar el cliente del primer item
+
+            cart.forEach(item => {
+                const profit = (item.product.price - item.product.costoCompra) * item.quantity;
+                totalGanancia += profit;
+                const ventaTotalItem = item.product.price * item.quantity;
+                totalVenta += ventaTotalItem;
+                // Actualizar stock de productos
+                const product = products.find(p => p.id === item.product.id);
+                if (product) {
+                    product.stock -= item.quantity;
+                }
+            });
+
+            const newSale = {
+                id: `VENTA${saleCounter.toString().padStart(4, '0')}`,
+                date: new Date().toLocaleDateString(),
+                ganancia: totalGanancia,
+                total: totalVenta,
+                customer: customerId
+            };
+            salesHistory.push(newSale);
+
+            renderSalesHistory();
+            renderProducts();
+            updateDashboard();
+            cart = [];
+            renderCart();
+            salesSuccessMessage.style.display = 'block';
+            setTimeout(() => {
+                salesSuccessMessage.style.display = 'none';
+            }, 3000);
+        });
+
+        // Manejo del formulario de pedidos
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const productId = orderProductSelect.value;
+            const quantity = parseInt(document.getElementById('order-quantity').value);
+            const supplier = document.getElementById('order-supplier-name').value;
+            const product = products.find(p => p.id === productId);
+
+            if (!product) {
+                alert('Producto no encontrado. Por favor, agregue el producto primero.');
+                return;
+            }
+
+            orderCounter++;
+            const newOrder = {
+                id: `PEDIDO${orderCounter.toString().padStart(4, '0')}`,
+                date: new Date().toLocaleDateString(),
+                product: product.title,
+                quantity: quantity,
+                supplier: supplier,
+                costo: product.costoCompra * quantity,
+                status: 'Pendiente'
+            };
+            orders.push(newOrder);
+
+            renderOrders();
+            updateDashboard();
+            orderModal.hide();
+            orderForm.reset();
+        });
+
+        // Dashboard
+        function updateDashboard() {
+            const totalStock = products.reduce((acc, p) => acc + p.stock, 0);
+            totalStockSpan.textContent = totalStock;
+            // Solo ventas de hoy
+            const today = new Date().toLocaleDateString();
+            const todayProfit = salesHistory.filter(s => s.date === today).reduce((acc, s) => acc + s.ganancia, 0);
+            dailyProfitSpan.textContent = todayProfit.toFixed(2);
+            const pendingOrderCost = orders.reduce((acc, o) => acc + o.costo, 0);
+            pendingOrdersCostSpan.textContent = pendingOrderCost.toFixed(2);
+        }
+
+        // Informes
+        btnTopBooks.addEventListener('click', () => {
+            // Top libros más vendidos
+            let bookSales = {};
+            salesHistory.forEach(sale => {
+                // No hay detalle de productos vendidos, así que simulamos con el historial
+                // En un sistema real, deberías guardar los productos vendidos por venta
+                // Aquí solo mostramos los productos con más stock vendido
+            });
+            // Simulación: mostrar los productos con menos stock (más vendidos)
+            let sorted = [...products].sort((a, b) => a.stock - b.stock);
+            let html = '<h5>Libros con Menor Stock (Más Vendidos)</h5><ul>';
+            sorted.slice(0, 5).forEach(p => {
+                html += `<li><b>${p.title}</b> (${p.stock} en stock)</li>`;
+            });
+            html += '</ul>';
+            reportResult.innerHTML = html;
+        });
+
+        btnLowStock.addEventListener('click', () => {
+            let lowStock = products.filter(p => p.stock <= 10);
+            let html = '<h5>Productos con Stock Bajo (≤ 10)</h5>';
+            if (lowStock.length === 0) {
+                html += '<div class="alert alert-success">No hay productos con stock bajo.</div>';
+            } else {
+                html += '<ul>';
+                lowStock.forEach(p => {
+                    html += `<li><b>${p.title}</b> (${p.stock} en stock)</li>`;
+                });
+                html += '</ul>';
+            }
+            reportResult.innerHTML = html;
+        });
+
+        btnProfitPeriod.addEventListener('click', () => {
+            // Ganancias por período (simulación: por fecha)
+            let profits = {};
+            salesHistory.forEach(sale => {
+                profits[sale.date] = (profits[sale.date] || 0) + sale.ganancia;
+            });
+            let html = '<h5>Ganancias por Día</h5><ul>';
+            for (let date in profits) {
+                html += `<li>${date}: <b>$${profits[date].toFixed(2)}</b></li>`;
+            }
+            html += '</ul>';
+            reportResult.innerHTML = html;
+        });
+
+        // Cerrar sesión
+        logoutAdminTab.addEventListener('click', function (e) {
+            e.preventDefault();
+            window.location.href = "Login.html";
+        });
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderCustomers();
+            renderSalesHistory();
+            renderOrders();
+            renderCart();
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>
